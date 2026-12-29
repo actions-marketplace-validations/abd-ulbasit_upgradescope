@@ -15,6 +15,19 @@ only through a new release.
 
 ### Project
 
+- The Action examples and the docs pin v0.3.1.
+- upgradescope is archived (December 2026). v0.3.1 is the last release.
+
+## [0.3.1] - 2026-12-24
+
+A patch release for security fixes. The v0.3.0 binary and image were built
+with a Go toolchain and a `golang.org/x/net` that have published advisories;
+this release is built with patched versions of both. It also fixes the
+Action's provenance check with newer versions of `gh`, and marks Karpenter
+1.14 as past end of life. No flags, API responses or the CRD schema change.
+
+### Project
+
 - upgradescope is in maintenance mode: the weekly data refresh, fixes and
   Kubernetes 1.38 data continue; the v0.4.0 features are on hold until users
   ask for them (ROADMAP.md, #426). krew-index declined the plugin (#75).
@@ -31,6 +44,26 @@ only through a new release.
 
 - The Action examples in the README and the docs, and the README's
   verification example, pin v0.3.0.
+
+### Fixed
+
+- Karpenter 1.14 is reported as past end of life (2026-10-10), and 1.15 is
+  listed as a supported line (weekly endoflife.date sync).
+- The Action verifies provenance with gh 2.104.0 and later, which print a
+  boolean flag with its values (`--deny-self-hosted-runners[=true|false]`).
+  The Action read that as a gh too old to verify, and without cosign on
+  `PATH` the install failed.
+
+### Security
+
+- Built with Go 1.26.12 (`go.mod` requires it, and the Dockerfile pins the
+  `golang:1.26.12` image by digest). This fixes GO-2026-6809, 6859, 7037,
+  7039, 7049, 7051 and 7052 in the standard library.
+- `golang.org/x/net` is v0.64.0, which fixes GO-2026-6860, 6866, 7051 and
+  7052 in it (#443).
+- The CI-only Renovate validator is 44.181.1, with `overrides` that hold
+  `tar`, `domutils`, `css-what`, `glob`, `minimatch` and `semver` at patched
+  versions. It is never shipped.
 
 ## [0.3.0] - 2026-10-12
 
@@ -2669,7 +2702,8 @@ First release.
   deprecated-callers signal is then reported as not assessed.
 - `kind: List` items are not expanded in `--files` mode.
 
-[Unreleased]: https://github.com/abd-ulbasit/upgradescope/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/abd-ulbasit/upgradescope/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/abd-ulbasit/upgradescope/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/abd-ulbasit/upgradescope/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/abd-ulbasit/upgradescope/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/abd-ulbasit/upgradescope/compare/v0.2.0...v0.2.1
